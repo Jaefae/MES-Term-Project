@@ -7,7 +7,7 @@ from typing import Any
 
 import streamlit as st
 
-from engine import FACT_LABELS, Fact, InferenceResult, RuleMatch
+from engine import FACT_LABELS, SOURCES, Fact, InferenceResult, RuleMatch
 
 
 def render_media(
@@ -39,6 +39,19 @@ def _render_support(match: RuleMatch, facts: dict[str, Fact]) -> None:
             st.markdown(f"- {FACT_LABELS[key]} _(source: {fact.source})_")
 
 
+def _render_sources(match: RuleMatch) -> None:
+    if not match.rule.sources:
+        return
+
+    st.markdown("**Extension references**")
+    for source_id in match.rule.sources:
+        source = SOURCES[source_id]
+        st.markdown(
+            f"- [{source.title}]({source.url}) — {source.publisher}. "
+            f"Authors: {source.authors}."
+        )
+
+
 def _render_rule(match: RuleMatch, facts: dict[str, Fact]) -> None:
     st.markdown(f"#### {match.rule.diagnosis}")
     st.caption(f"Matched team rule {match.rule.rule_id}; this is a rule-based candidate, not a probability score.")
@@ -46,6 +59,7 @@ def _render_rule(match: RuleMatch, facts: dict[str, Fact]) -> None:
     st.markdown("**Suggested next steps**")
     for recommendation in match.rule.recommendations:
         st.markdown(f"- {recommendation}")
+    _render_sources(match)
 
 
 def render_inference(result: InferenceResult, facts: dict[str, Fact]) -> None:
@@ -88,6 +102,7 @@ def render_inference(result: InferenceResult, facts: dict[str, Fact]) -> None:
                 st.markdown("**Follow-up observations needed**")
                 for key in candidate.missing_facts:
                     st.markdown(f"- {FACT_LABELS[key]}")
+                _render_sources(candidate)
         st.caption("Update the answers above and run the assessment again.")
         return
 

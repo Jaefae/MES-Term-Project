@@ -54,6 +54,16 @@ class Fact:
 
 
 @dataclass(frozen=True)
+class Source:
+    """An extension reference supporting a rule's guidance."""
+
+    title: str
+    authors: str
+    publisher: str
+    url: str
+
+
+@dataclass(frozen=True)
 class Rule:
     """An IF-all-conditions-are-true rule and its user-facing advice."""
 
@@ -61,6 +71,7 @@ class Rule:
     diagnosis: str
     conditions: tuple[str, ...]
     recommendations: tuple[str, ...]
+    sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -79,6 +90,28 @@ class InferenceResult:
     observed_fact_count: int
 
 
+SOURCES: dict[str, Source] = {
+    "umass_leaf_blights": Source(
+        title="Tomato, Leaf Blights",
+        authors="Bess Dicklow, Andy Cavanagh, and Ruth Hazzard",
+        publisher="UMass Extension Vegetable Program",
+        url="https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/tomato-leaf-blights",
+    ),
+    "ncstate_late_blight": Source(
+        title="Tomato Late Blight Vegetable Pathology Factsheets",
+        authors="Lina Quesada-Ocampo, Inga Meadows, Ella Hinchliffe, and Sara Villani",
+        publisher="NC State Extension",
+        url="https://content.ces.ncsu.edu/tomato-late-blight",
+    ),
+    "uf_ifas_nitrogen": Source(
+        title="Plant Tissue Analysis and Interpretation for Vegetable Crops in Florida (HS964)",
+        authors="George Hochmuth and Edward A. Hanlon",
+        publisher="UF/IFAS Extension",
+        url="https://ask.ifas.ufl.edu/publication/EP081/pdf",
+    ),
+}
+
+
 RULES: tuple[Rule, ...] = (
     Rule(
         "R1",
@@ -86,8 +119,10 @@ RULES: tuple[Rule, ...] = (
         ("lower_brown_spots_rings",),
         (
             "Remove affected leaves.",
-            "Water at the soil base and avoid wetting foliage.",
+            "Keep foliage dry by watering at the soil base and improving airflow around plants.",
+            "After harvest, remove plant debris and avoid planting tomatoes in the same spot for at least two years.",
         ),
+        sources=("umass_leaf_blights",),
     ),
     Rule(
         "R2",
@@ -95,17 +130,21 @@ RULES: tuple[Rule, ...] = (
         ("lower_many_gray_spots",),
         (
             "Remove affected leaves.",
-            "Improve airflow around the plant.",
+            "Keep leaves dry and improve airflow around the plant.",
+            "Most tomato varieties are susceptible, so variety choice alone may not prevent this disease.",
         ),
+        sources=("umass_leaf_blights",),
     ),
     Rule(
         "R3",
         "Possible late blight",
         ("large_greasy_patches", "cool_wet_weather"),
         (
-            "The proposed rule recommends removing the affected plant.",
-            "Seek local extension guidance promptly because this pattern can spread quickly.",
+            "Act quickly: remove infected plants and fruit, and inspect nearby plants often.",
+            "Avoid prolonged leaf wetness and seek local extension guidance promptly because this pattern can spread quickly.",
+            "Fungicides may not control the disease once it is established; follow product labels if using a treatment.",
         ),
+        sources=("ncstate_late_blight",),
     ),
     Rule(
         "R4",
@@ -130,9 +169,10 @@ RULES: tuple[Rule, ...] = (
         "Possible nitrogen deficiency",
         ("lower_yellow_no_spots",),
         (
-            "Review the plant's nutrient needs.",
-            "Fertilize only as appropriate for the soil and product directions.",
+            "Confirm low nitrogen with a soil or plant tissue test before adding fertilizer.",
+            "If a test confirms deficiency, apply fertilizer according to the results and product label.",
         ),
+        sources=("uf_ifas_nitrogen",),
     ),
     Rule(
         "R7",

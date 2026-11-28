@@ -19,7 +19,7 @@ On first run, `uv` creates a local environment and installs the dependencies fro
 1. Accepts photos, a short video, a spoken note, and text describing symptoms and plant care.
 2. Lets the user confirm whether each symptom and growing condition is present, absent, or unknown.
 3. Combines those source-labeled facts and matches them against ten tomato rules.
-4. Shows matched rules, supporting observations, recommended next steps, or missing facts to clarify.
+4. Shows matched rules, supporting observations, recommended next steps, extension references where available, or missing facts to clarify.
 
 The rule base covers candidate patterns for early blight, Septoria leaf spot, late blight, Fusarium wilt, blossom-end rot, nitrogen deficiency, under- and overwatering, hornworm damage, and temperature stress.
 
@@ -27,7 +27,7 @@ The rule base covers candidate patterns for early blight, Septoria leaf spot, la
 
 - `src/app.py` connects the multimedia inputs, questionnaire, inference engine, and results page.
 - `src/questions.py` collects structured observations and preserves whether each answer was reported as Yes, No, or unknown, along with its source.
-- `src/engine.py` stores the rules and performs deterministic matching. It does not invent confidence percentages.
+- `src/engine.py` stores the rules, recommendations, and extension references, then performs deterministic matching. It does not invent confidence percentages.
 - `src/presenter.py` renders media previews, evidence, rule matches, follow-up facts, and recommendations.
 
 ## Current scope and limitations
