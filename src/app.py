@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from engine import infer
+from engine import RULES, infer
 from presenter import render_inference, render_media
 from questions import collect_facts
 
@@ -211,7 +211,8 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.markdown(
-    '<p class="scope-line">10 tomato rules · photo, video, audio, and text · evidence shown with each result</p>',
+    f'<p class="scope-line">{len(RULES)} tomato rules · photo, video, audio, and text · '
+    "evidence shown with each result</p>",
     unsafe_allow_html=True,
 )
 

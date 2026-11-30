@@ -55,7 +55,7 @@ class AppFlowTests(unittest.TestCase):
 
         self.assertEqual(len(app.file_uploader), 2)
         self.assertEqual(len(app.audio_input), 1)
-        self.assertEqual(len(app.button_group), 11)
+        self.assertEqual(len(app.button_group), 15)
         self.assertEqual([item.label for item in app.selectbox], [
             "Plant type",
             "Source for the symptom observations below",
@@ -63,6 +63,7 @@ class AppFlowTests(unittest.TestCase):
             "Recent weather",
         ])
         self.assertIn("Tomato Tender", app_text(app))
+        self.assertIn("12 tomato rules", app_text(app))
 
     def test_confirmed_symptom_produces_explained_rule_match(self) -> None:
         app = self.make_app()
@@ -91,6 +92,8 @@ class AppFlowTests(unittest.TestCase):
         self.assertIn("No diagnosis rule is fully supported yet", rendered)
         self.assertIn("Possible underwatering", rendered)
         self.assertIn("The soil is dry", rendered)
+        self.assertIn("Rule evidence score: 50%", rendered)
+        self.assertIn("not the probability of a diagnosis", rendered)
 
     def test_soil_moisture_selects_the_overwatering_rule(self) -> None:
         app = self.make_app()
@@ -135,6 +138,31 @@ class AppFlowTests(unittest.TestCase):
         self.submit(app)
 
         self.assertIn("source: Photo/video review", app_text(app))
+
+    def test_spider_mite_rule_uses_new_observations_and_source(self) -> None:
+        app = self.make_app()
+        self.set_answer(app, "Leaves show fine pale speckles (stippling)", "Yes")
+        self.set_answer(app, "Fine webbing appears on leaves or stems", "Yes")
+
+        self.submit(app)
+
+        rendered = app_text(app)
+        self.assertIn("Possible spider mite damage", rendered)
+        self.assertIn("Rule evidence score: 100%", rendered)
+        self.assertIn("Colorado State University Extension", rendered)
+        self.assertIn("Rinse foliage with a strong stream of water", rendered)
+
+    def test_bacterial_spot_rule_uses_both_leaf_mark_observations(self) -> None:
+        app = self.make_app()
+        self.set_answer(app, "Leaves have small dark spots that looked water-soaked at first", "Yes")
+        self.set_answer(app, "The leaf spots have yellow halos", "Yes")
+
+        self.submit(app)
+
+        rendered = app_text(app)
+        self.assertIn("Possible bacterial spot", rendered)
+        self.assertIn("University of Minnesota Extension", rendered)
+        self.assertIn("avoid handling plants while foliage is wet", rendered)
 
 
 if __name__ == "__main__":

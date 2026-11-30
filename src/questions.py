@@ -4,7 +4,13 @@ from __future__ import annotations
 
 import streamlit as st
 
-from engine import FACT_LABELS, Fact
+from engine import (
+    ENVIRONMENT_INPUTS,
+    FACT_LABELS,
+    OBSERVATION_FACTS_BY_GROUP,
+    OBSERVATION_GROUPS,
+    Fact,
+)
 
 
 def collect_facts(
@@ -31,85 +37,42 @@ def collect_facts(
     )
 
     answers: dict[str, str] = {}
-    leaf_and_fruit = (
-        "lower_brown_spots_rings",
-        "lower_many_gray_spots",
-        "large_greasy_patches",
-        "fruit_sunken_spot_bottom",
-        "lower_yellow_no_spots",
-        "leaves_eaten",
-        "dark_droppings",
-    )
-    plant_and_weather = (
-        "wilting",
-        "stem_brown_inside",
-        "flowers_drop",
-        "very_hot_or_cold",
-    )
-    leaves_column, plant_column = st.columns(2)
-    with leaves_column:
-        st.markdown("**Leaves, fruit, and pests**")
-        for fact_key in leaf_and_fruit:
-            answers[fact_key] = st.segmented_control(
-                FACT_LABELS[fact_key],
-                ("Not sure", "Yes", "No"),
-                default="Not sure",
-                key=f"answer_{fact_key}",
-                width="stretch",
-            )
-    with plant_column:
-        st.markdown("**Whole plant and weather**")
-        for fact_key in plant_and_weather:
-            answers[fact_key] = st.segmented_control(
-                FACT_LABELS[fact_key],
-                ("Not sure", "Yes", "No"),
-                default="Not sure",
-                key=f"answer_{fact_key}",
-                width="stretch",
-            )
+    observation_columns = st.columns(2)
+    for column_index, column in enumerate(observation_columns):
+        with column:
+            for group in OBSERVATION_GROUPS:
+                if group["column"] != column_index:
+                    continue
+                st.markdown(f"**{group['label']}**")
+                for fact_key in OBSERVATION_FACTS_BY_GROUP[group["id"]]:
+                    answers[fact_key] = st.segmented_control(
+                        FACT_LABELS[fact_key],
+                        ("Not sure", "Yes", "No"),
+                        default="Not sure",
+                        key=f"answer_{fact_key}",
+                        width="stretch",
+                    )
 
     st.markdown("#### Growing conditions")
-    environment_left, environment_right = st.columns(2)
-    with environment_left:
-        soil_condition = st.selectbox(
-            "Current soil moisture",
-            ("Not sure", "Dry", "Moist", "Soggy"),
-            key="soil_condition",
-        )
-    with environment_right:
-        weather_condition = st.selectbox(
-            "Recent weather",
-            ("Not sure", "Cool and wet", "Not cool and wet"),
-            key="weather_condition",
-        )
+    environment_columns = st.columns(len(ENVIRONMENT_INPUTS))
+    selected_environment: list[tuple[dict, dict]] = []
+    for item, column in zip(ENVIRONMENT_INPUTS, environment_columns):
+        with column:
+            selected_label = st.selectbox(
+                item["label"],
+                tuple(item["options"]),
+                key=item["id"],
+            )
+        selected_environment.append((item, item["options"][selected_label]))
 
     facts: dict[str, Fact] = {}
     for key, answer in answers.items():
         value = True if answer == "Yes" else False if answer == "No" else None
         facts[key] = Fact(key=key, value=value, source=observation_source)
 
-    soil_values: dict[str, bool | None] = {
-        "soil_dry": soil_condition == "Dry" if soil_condition != "Not sure" else None,
-        "soil_moist": soil_condition == "Moist" if soil_condition != "Not sure" else None,
-        "soil_soggy": soil_condition == "Soggy" if soil_condition != "Not sure" else None,
-    }
-    for key, value in soil_values.items():
-        facts[key] = Fact(
-            key=key,
-            value=value,
-            source="Soil moisture answer" if value is not None else "Not provided",
-        )
-
-    if weather_condition == "Not sure":
-        weather_value = None
-        weather_source = "Not provided"
-    else:
-        weather_value = weather_condition == "Cool and wet"
-        weather_source = "Recent weather answer"
-    facts["cool_wet_weather"] = Fact(
-        key="cool_wet_weather",
-        value=weather_value,
-        source=weather_source,
-    )
+    for item, selection in selected_environment:
+        source = selection.get("source", item["source"])
+        for key, value in selection["facts"].items():
+            facts[key] = Fact(key=key, value=value, source=source)
 
     return facts

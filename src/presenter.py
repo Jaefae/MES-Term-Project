@@ -52,9 +52,20 @@ def _render_sources(match: RuleMatch) -> None:
         )
 
 
+def _render_evidence_score(match: RuleMatch) -> None:
+    confirmed = len(match.supporting_facts)
+    total = len(match.rule.conditions)
+    st.markdown(f"**Rule evidence score: {match.evidence_coverage_percent}%**")
+    st.caption(
+        f"{confirmed} of {total} required observations are confirmed. "
+        "This measures fit to the written rule, not the probability of a diagnosis."
+    )
+
+
 def _render_rule(match: RuleMatch, facts: dict[str, Fact]) -> None:
     st.markdown(f"#### {match.rule.diagnosis}")
-    st.caption(f"Matched team rule {match.rule.rule_id}; this is a rule-based candidate, not a probability score.")
+    _render_evidence_score(match)
+    st.caption(f"Matched team rule {match.rule.rule_id}.")
     _render_support(match, facts)
     st.markdown("**Suggested next steps**")
     for recommendation in match.rule.recommendations:
@@ -96,8 +107,9 @@ def render_inference(result: InferenceResult, facts: dict[str, Fact]) -> None:
         for candidate in result.candidates[:3]:
             with st.expander(
                 f"Check this pattern: {candidate.rule.diagnosis} "
-                f"({len(candidate.missing_facts)} fact(s) still unknown)"
+                f"· {candidate.evidence_coverage_percent}% rule evidence"
             ):
+                _render_evidence_score(candidate)
                 _render_support(candidate, facts)
                 st.markdown("**Follow-up observations needed**")
                 for key in candidate.missing_facts:

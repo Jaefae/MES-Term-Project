@@ -78,6 +78,22 @@ class InferenceTests(unittest.TestCase):
             ["R1", "R5"],
         )
 
+    def test_rule_evidence_score_reports_condition_coverage(self) -> None:
+        result = infer(make_facts({"leaf_stippling": True}))
+
+        spider_mite_candidate = next(
+            candidate for candidate in result.candidates if candidate.rule.rule_id == "R11"
+        )
+        self.assertEqual(spider_mite_candidate.evidence_coverage_percent, 50)
+
+        complete = infer(
+            make_facts({"leaf_stippling": True, "fine_webbing": True})
+        )
+        spider_mite_match = next(
+            match for match in complete.matches if match.rule.rule_id == "R11"
+        )
+        self.assertEqual(spider_mite_match.evidence_coverage_percent, 100)
+
 
 if __name__ == "__main__":
     unittest.main()
