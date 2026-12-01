@@ -1,8 +1,9 @@
 # Tomato Tender
-[Tomato Tender](https://tomatoteam.streamlit.app/)
+[Tomato Tender Website](https://tomatoteam.streamlit.app/)
+
 A multimedia, rule-based expert-system prototype for helping home gardeners investigate tomato plant problems.
 
-## Run the app
+## Running locally
 
 **Requirements:** Python 3.13 or newer and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
