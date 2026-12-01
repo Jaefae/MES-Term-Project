@@ -20,7 +20,7 @@ def validate(kb: Any) -> None:
     """Raise ValueError when facts, inputs, rules, or sources are inconsistent."""
 
     _require(isinstance(kb, dict), "the YAML root must be a mapping")
-    _require(kb.get("version") == 1, "unsupported or missing schema version")
+    _require(kb.get("version") == 2, "unsupported or missing schema version")
 
     groups = kb.get("observation_groups")
     facts = kb.get("facts")
@@ -70,6 +70,31 @@ def validate(kb: Any) -> None:
             )
         else:
             environment_fact_ids.add(fact_id)
+        if "image" in fact:
+            image_value = fact["image"]
+            _require(
+                isinstance(image_value, str) and image_value,
+                f"fact '{fact_id}' image path must be a non-empty string",
+            )
+            image_path = Path(image_value)
+            _require(
+                not image_path.is_absolute() and ".." not in image_path.parts,
+                f"fact '{fact_id}' image must stay inside the source directory",
+            )
+            _require(
+                (KB_PATH.parent / image_path).is_file(),
+                f"fact '{fact_id}' refers to a missing image",
+            )
+            for key in ("image_credit", "image_source", "image_license"):
+                _require(
+                    isinstance(fact.get(key), str) and fact[key],
+                    f"fact '{fact_id}' image needs '{key}'",
+                )
+            for key in ("image_source", "image_license"):
+                _require(
+                    fact[key].startswith("https://"),
+                    f"fact '{fact_id}' {key} must use HTTPS",
+                )
 
     covered_environment_facts: set[str] = set()
     input_ids: set[str] = set()
@@ -143,16 +168,60 @@ def validate(kb: Any) -> None:
             and all(isinstance(item, str) and item for item in recommendations),
             f"rule '{rule_id}' needs non-empty recommendation strings",
         )
+        confidence_score = rule.get("confidence_score")
+        _require(
+            isinstance(confidence_score, int)
+            and not isinstance(confidence_score, bool)
+            and 0 <= confidence_score <= 100,
+            f"rule '{rule_id}' confidence_score must be an integer from 0 to 100",
+        )
+        _require(
+            isinstance(rule.get("confidence_basis"), str) and rule["confidence_basis"],
+            f"rule '{rule_id}' needs a confidence_basis",
+        )
         rule_sources = rule.get("sources", [])
         _require(
-            isinstance(rule_sources, list),
-            f"rule '{rule_id}' sources must be a list",
+            isinstance(rule_sources, list) and rule_sources,
+            f"rule '{rule_id}' must cite at least one source",
         )
         for source_id in rule_sources:
             _require(
                 isinstance(source_id, str) and source_id in sources,
                 f"rule '{rule_id}' refers to unknown source '{source_id}'",
             )
+        modifiers = rule.get("confidence_modifiers", [])
+        _require(
+            isinstance(modifiers, list),
+            f"rule '{rule_id}' confidence_modifiers must be a list",
+        )
+        modifier_facts: set[str] = set()
+        for modifier in modifiers:
+            _require(
+                isinstance(modifier, dict),
+                f"rule '{rule_id}' confidence modifiers must be mappings",
+            )
+            fact_id = modifier.get("fact")
+            _require(
+                fact_id in environment_fact_ids,
+                f"rule '{rule_id}' confidence modifier refers to a non-environment fact",
+            )
+            _require(fact_id not in modifier_facts, f"rule '{rule_id}' repeats a confidence modifier")
+            _require(
+                isinstance(modifier.get("when"), bool),
+                f"rule '{rule_id}' modifier '{fact_id}' needs a boolean condition",
+            )
+            adjustment = modifier.get("adjustment")
+            _require(
+                isinstance(adjustment, int)
+                and not isinstance(adjustment, bool)
+                and -30 <= adjustment <= 30,
+                f"rule '{rule_id}' modifier '{fact_id}' adjustment must be between -30 and 30",
+            )
+            _require(
+                isinstance(modifier.get("rationale"), str) and modifier["rationale"],
+                f"rule '{rule_id}' modifier '{fact_id}' needs a rationale",
+            )
+            modifier_facts.add(fact_id)
         rule_ids.add(rule_id)
 
     for source_id, source in sources.items():

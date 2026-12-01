@@ -1,42 +1,52 @@
 # Tomato Tender
-[Tomato Tender Website](https://tomatoteam.streamlit.app/)
 
-A multimedia, rule-based expert-system prototype for helping home gardeners investigate tomato plant problems.
+[Open Tomato Tender](https://tomatoteam.streamlit.app/)
 
-## Running locally
+Tomato Tender is a multimedia, rule-based expert-system prototype for helping home gardeners investigate common tomato problems. It combines user-confirmed observations with a YAML knowledge base and returns sourced screening suggestions.
 
-**Requirements:** Python 3.13 or newer and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+## Run locally
 
-From the repository root:
+Requirements: Python 3.13 or newer and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
 uv run --python 3.13 streamlit run src/app.py
 ```
 
-On first run, `uv` creates a local environment and installs the dependencies from `pyproject.toml` and `uv.lock`. Streamlit prints the local URL, usually [http://localhost:8501](http://localhost:8501).
+For the automated checks:
 
-## What the prototype does
+```bash
+uv run --python 3.13 python -m unittest discover -s tests -v
+```
 
-1. Accepts photos, a short video, a spoken note, and text describing symptoms and plant care.
-2. Lets the user confirm whether each symptom and growing condition is present, absent, or unknown.
-3. Combines those source-labeled facts and matches them against twelve tomato rules.
-4. Shows matched rules, a transparent rule-evidence score, supporting observations, recommended next steps, extension references where available, or missing facts to clarify.
+## How the app works
 
-The rule base covers candidate patterns for early blight, Septoria leaf spot, late blight, Fusarium wilt, blossom-end rot, nitrogen deficiency, under- and overwatering, hornworm damage, temperature stress, spider mite damage, and bacterial spot.
+1. Users may add plant photos, a short video, a spoken note, and text notes. Media is previewed in the app.
+2. Users confirm symptoms themselves using Yes, No, or Not sure. Evidence source is selected for each symptom group, so a result records whether observations came from direct examination, uploaded media review, or written/audio notes.
+3. The app combines observations with soil moisture, recent weather, watering consistency, and direct-sunlight answers.
+4. The inference engine applies the rules in `src/knowledge.yaml`. It displays matching patterns, remaining questions, supporting observations, confidence estimates, and extension references.
+
+The knowledge base covers early blight, Septoria leaf spot, late blight, possible Fusarium wilt, blossom-end rot, possible nitrogen deficiency, under- and overwatering, hornworm damage, temperature-related blossom drop, spider mite damage, bacterial spot, and sunscald.
+
+## Confidence scores
+
+Each rule has a team-assigned score from 0 to 100. Context facts can adjust a rule's score when the knowledge base gives a sourced reason. The score represents the team's initial estimate of how specifically a rule's pattern supports a suggestion. It is not a probability and has not been statistically calibrated. The app separately shows how many required observations were confirmed.
 
 ## Code layout
 
-- `src/app.py` connects the multimedia inputs, questionnaire, inference engine, and results page.
-- `src/questions.py` renders the observation groups and growing-condition controls defined in the knowledge data, and preserves each answer's source.
-- `src/knowledge.yaml` stores fact labels, environmental inputs, rules, recommendations, and extension references.
-- `src/knowledge_base.py` validates the YAML knowledge before the app uses it.
-- `src/engine.py` performs deterministic matching and calculates the percent of each rule's conditions confirmed. This score measures rule fit, not diagnostic probability.
-- `src/presenter.py` renders media previews, evidence, rule matches, follow-up facts, and recommendations.
+- `src/app.py` connects the Streamlit interface, multimedia previews, questionnaire, inference engine, and result page.
+- `src/questions.py` builds observation and growing-condition inputs from the YAML data and attaches an evidence source to each symptom group.
+- `src/knowledge.yaml` stores facts, input options, rules, team-assigned confidence scores, image credits, and extension references.
+- `src/knowledge_base.py` checks schema consistency, required citations, confidence metadata, and reference-image files before loading the data.
+- `src/engine.py` performs deterministic matching and applies any declared context adjustments.
+- `src/presenter.py` displays media, reported context, supporting facts, confidence explanations, and sources.
+- `tests/fixtures/reference_cases.yaml` contains source-linked regression examples for the 13 rules.
+- `docs/testing-and-validation.md` describes the limits of the automated and source-derived evaluation.
 
-## Current scope and limitations
+## Limits
 
-- The rule base is limited to tomato plants; other plant types are not assessed.
-- Photos and videos are shown to the user for review. The app does not automatically detect visual symptoms; image segmentation remains a stretch goal.
-- Audio can be recorded and played back. Users enter a transcript or summary themselves; the app does not run speech recognition.
-- Free-text notes remain case context. Users must confirm structured facts before the rules use them.
-- The twelve rules are the team's initial candidate rules. They are a screening aid and do not replace an expert diagnosis.
+- The app only assesses tomato plants.
+- Photos and video help the user inspect the plant; the software does not automatically detect or segment symptoms.
+- Audio can be recorded and played back, but speech recognition is not built in. Users can type a transcript or summary.
+- Free-text notes remain case context; only structured, user-confirmed facts are used by the inference rules.
+- Similar symptoms can have different causes. The recommendations are screening guidance and do not replace a plant diagnostic clinic or local Extension service.
+- The project has no expert-labeled field dataset, so diagnostic accuracy and confidence calibration have not been established. See `docs/testing-and-validation.md`.

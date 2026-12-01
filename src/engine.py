@@ -40,6 +40,9 @@ class Rule:
     conditions: tuple[str, ...]
     recommendations: tuple[str, ...]
     sources: tuple[str, ...] = ()
+    confidence_score: int = 50
+    confidence_basis: str = ""
+    confidence_modifiers: tuple[dict, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -48,12 +51,28 @@ class RuleMatch:
     supporting_facts: tuple[str, ...]
     missing_facts: tuple[str, ...]
     contradicting_facts: tuple[str, ...]
+    supporting_context: tuple[str, ...] = ()
 
     @property
     def evidence_coverage_percent(self) -> int:
         """Percent of this rule's conditions explicitly confirmed true."""
 
         return round(100 * len(self.supporting_facts) / len(self.rule.conditions))
+
+    @property
+    def confidence_score(self) -> int:
+        """Team-assigned rule certainty adjusted by confirmed context facts.
+
+        This is a transparent expert-system estimate, not a calibrated
+        probability of a plant diagnosis.
+        """
+
+        adjustment = sum(
+            modifier["adjustment"]
+            for modifier in self.rule.confidence_modifiers
+            if modifier["fact"] in self.supporting_context
+        )
+        return max(0, min(95, self.rule.confidence_score + adjustment))
 
 
 @dataclass(frozen=True)
@@ -100,6 +119,9 @@ RULES: tuple[Rule, ...] = tuple(
         conditions=tuple(definition["conditions"]),
         recommendations=tuple(definition["recommendations"]),
         sources=tuple(definition.get("sources", ())),
+        confidence_score=definition["confidence_score"],
+        confidence_basis=definition["confidence_basis"],
+        confidence_modifiers=tuple(definition.get("confidence_modifiers", ())),
     )
     for definition in KNOWLEDGE["rules"]
 )
@@ -136,6 +158,14 @@ def infer(facts: Mapping[str, Fact]) -> InferenceResult:
             supporting_facts=tuple(supporting),
             missing_facts=tuple(missing),
             contradicting_facts=tuple(contradicting),
+            supporting_context=tuple(
+                modifier["fact"]
+                for modifier in rule.confidence_modifiers
+                if (
+                    (fact := facts.get(modifier["fact"])) is not None
+                    and fact.value is modifier["when"]
+                )
+            ),
         )
 
         if not missing and not contradicting:

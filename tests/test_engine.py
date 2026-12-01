@@ -78,7 +78,7 @@ class InferenceTests(unittest.TestCase):
             ["R1", "R5"],
         )
 
-    def test_rule_evidence_score_reports_condition_coverage(self) -> None:
+    def test_partial_pattern_reports_condition_coverage_without_calling_it_confidence(self) -> None:
         result = infer(make_facts({"leaf_stippling": True}))
 
         spider_mite_candidate = next(
@@ -93,6 +93,30 @@ class InferenceTests(unittest.TestCase):
             match for match in complete.matches if match.rule.rule_id == "R11"
         )
         self.assertEqual(spider_mite_match.evidence_coverage_percent, 100)
+        self.assertEqual(spider_mite_match.confidence_score, 74)
+
+    def test_rule_confidence_varies_and_is_not_100_for_every_complete_match(self) -> None:
+        result = infer(make_facts({"lower_brown_spots_rings": True}))
+        match = next(match for match in result.matches if match.rule.rule_id == "R1")
+
+        self.assertEqual(match.evidence_coverage_percent, 100)
+        self.assertEqual(match.confidence_score, 58)
+
+    def test_confirmed_watering_context_adjusts_rule_confidence(self) -> None:
+        result = infer(
+            make_facts({"fruit_sunken_spot_bottom": True, "water_fluctuates": True})
+        )
+        match = next(match for match in result.matches if match.rule.rule_id == "R5")
+
+        self.assertEqual(match.confidence_score, 88)
+        self.assertEqual(match.supporting_context, ("water_fluctuates",))
+
+    def test_sunscald_needs_both_visual_pattern_and_direct_sun(self) -> None:
+        incomplete = infer(make_facts({"sunscald_visual": True}))
+        self.assertIn("R13", [candidate.rule.rule_id for candidate in incomplete.candidates])
+
+        complete = infer(make_facts({"sunscald_visual": True, "strong_direct_sun": True}))
+        self.assertIn("R13", [match.rule.rule_id for match in complete.matches])
 
 
 if __name__ == "__main__":

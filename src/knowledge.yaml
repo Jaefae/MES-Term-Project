@@ -1,4 +1,4 @@
-version: 1
+version: 2
 
 observation_groups:
   - id: leaves_and_fruit
@@ -35,7 +35,7 @@ facts:
     image: "images/greasy_patches.jpg"
     image_credit: "\"Tomato late blight leaf sporulating lesions 1 (5816170621)\" by Scot Nelson, CC0, via Wikimedia Commons (resized)"
     image_source: "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_leaf_sporulating_lesions_1_(5816170621).jpg"
-    image_license: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    image_license: "https://creativecommons.org/publicdomain/zero/1.0/"
   fruit_sunken_spot_bottom:
     label: Fruit has a dark, sunken spot on the bottom
     kind: observation
@@ -43,23 +43,19 @@ facts:
     image: "images/sunken_fruit_spot.jpg"
     image_credit: "\"Blossom end rot tomato 2017 A\" by Fructibus, CC0, via Wikimedia Commons (resized)"
     image_source: "https://commons.wikimedia.org/wiki/File:Blossom_end_rot_tomato_2017_A.jpg"
-    image_license: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    image_license: "https://creativecommons.org/publicdomain/zero/1.0/"
   lower_yellow_no_spots:
     label: Lower leaves are evenly yellow with no spots
     kind: observation
     group: leaves_and_fruit
   leaves_eaten:
-    label: Leaves have been eaten
+    label: Leaves have large chewed areas
     kind: observation
     group: leaves_and_fruit
-  dark_droppings:
-    label: Dark droppings are visible on the plant
+  hornworm_visible:
+    label: A large caterpillar with a horn and pale side markings is present
     kind: observation
     group: pests
-    image: "images/dark_droppings.jpg"
-    image_credit: "\"Starr-170620-0340-Boerhavia repens-leaves with White Lined Sphinx moth Hyles lineata frass-Northeast Eastern Island-Midway Atoll (36058155220)\" by Forest and Kim Starr, CC BY 3.0 US, via Wikimedia Commons (resized)"
-    image_source: "https://commons.wikimedia.org/wiki/File:Starr-170620-0340-Boerhavia_repens-leaves_with_White_Lined_Sphinx_moth_Hyles_lineata_frass-Northeast_Eastern_Island-Midway_Atoll_(36058155220).jpg"
-    image_license: "https://creativecommons.org/licenses/by/3.0/us/deed.en"
   leaf_stippling:
     label: Leaves show fine pale speckles (stippling)
     kind: observation
@@ -83,33 +79,29 @@ facts:
     image: "images/water_soaked_spots.jpg"
     image_credit: "\"Collmer leaf speck3\" by Alan Collmer, Cornell University, CC0, via Wikimedia Commons (resized)"
     image_source: "https://commons.wikimedia.org/wiki/File:Collmer_leaf_speck3.jpg"
-    image_license: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    image_license: "https://creativecommons.org/publicdomain/zero/1.0/"
   yellow_halo_spots:
     label: The leaf spots have yellow halos
+    kind: observation
+    group: leaves_and_fruit
+  sunscald_visual:
+    label: Fruit has a pale, papery patch on the side facing the sun
     kind: observation
     group: leaves_and_fruit
   wilting:
     label: The plant is wilting
     kind: observation
     group: whole_plant_weather
-    image: "images/wilting_plant.jpg"
-    image_credit: "\"Tomato Bacterial wilt (Pathogen Ralstonia solanacearum) (12091835495)\" by Scot Nelson, CC0, via Wikimedia Commons (resized)"
-    image_source: "https://commons.wikimedia.org/wiki/File:Tomato_Bacterial_wilt_(Pathogen_Ralstonia_solanacearum)_(12091835495).jpg"
-    image_license: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   stem_brown_inside:
     label: The stem is brown inside
     kind: observation
     group: whole_plant_weather
-    image: "images/brown_stem_inside.jpg"
-    image_credit: "\"Ralstonia solanacearum symptoms\" by Clemson University - USDA Cooperative Extension Slide Series, Bugwood.org, Public domain, via Wikimedia Commons (resized)"
-    image_source: "https://commons.wikimedia.org/wiki/File:Ralstonia_solanacearum_symptoms.jpg"
-    image_license: "https://commons.wikimedia.org/wiki/File:Ralstonia_solanacearum_symptoms.jpg"
   flowers_drop:
     label: Flowers are dropping
     kind: observation
     group: whole_plant_weather
-  very_hot_or_cold:
-    label: The plant has experienced very hot or cold temperatures
+  very_hot_weather:
+    label: The plant has experienced sustained high temperatures
     kind: observation
     group: whole_plant_weather
   soil_dry:
@@ -123,6 +115,12 @@ facts:
     kind: environment
   cool_wet_weather:
     label: The weather has been cool and wet
+    kind: environment
+  water_fluctuates:
+    label: Soil moisture has fluctuated during fruit growth
+    kind: environment
+  strong_direct_sun:
+    label: The affected fruit is exposed to direct sunlight
     kind: environment
 
 environment_inputs:
@@ -150,6 +148,28 @@ environment_inputs:
         facts: {cool_wet_weather: true}
       Not cool and wet:
         facts: {cool_wet_weather: false}
+  - id: watering_pattern
+    label: Watering consistency
+    source: Watering routine answer
+    options:
+      Not sure:
+        source: Not provided
+        facts: {water_fluctuates: null}
+      Usually consistent:
+        facts: {water_fluctuates: false}
+      Often dries out or swings between dry and wet:
+        facts: {water_fluctuates: true}
+  - id: sunlight_exposure
+    label: Sun exposure on affected fruit
+    source: Fruit exposure answer
+    options:
+      Not sure:
+        source: Not provided
+        facts: {strong_direct_sun: null}
+      Mostly shaded by foliage:
+        facts: {strong_direct_sun: false}
+      Exposed to direct sun:
+        facts: {strong_direct_sun: true}
 
 sources:
   umass_leaf_blights:
@@ -177,6 +197,41 @@ sources:
     authors: Marissa Schuh, Anna Johnson, Michelle Grabowski, and Angela Orshinsky
     publisher: University of Minnesota Extension
     url: https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper
+  umn_leaf_spots:
+    title: Tomato leaf spot diseases
+    authors: University of Minnesota Extension
+    publisher: University of Minnesota Extension
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases
+  umn_fusarium:
+    title: Fusarium wilt
+    authors: Michelle Grabowski
+    publisher: University of Minnesota Extension
+    url: https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/fusarium-wilt
+  umn_tomato_disorders:
+    title: Tomato disorders
+    authors: Marissa Schuh, Michelle Grabowski, Frank Pfleger, and Sandy Gould
+    publisher: University of Minnesota Extension
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-disorders
+  umn_tomato_watering:
+    title: Watering the vegetable garden
+    authors: University of Minnesota Extension
+    publisher: University of Minnesota Extension
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-the-vegetable-garden
+  umn_tomato_hornworms:
+    title: Tomato hornworms in home gardens
+    authors: Jeffrey Hahn and Suzanne Wold-Burkness
+    publisher: University of Minnesota Extension
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/tomato-hornworms
+  umn_vegetable_irrigation:
+    title: Irrigation strategies for vegetables
+    authors: University of Minnesota Extension
+    publisher: University of Minnesota Extension
+    url: https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/irrigation-strategies-for-vegetables
+  umn_excessive_heat:
+    title: How excessive heat affects the vegetable garden
+    authors: Marissa Schuh and Natalie Hoidal
+    publisher: University of Minnesota Extension
+    url: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/how-excessive-heat-affects-the-vegetable-garden
 
 rules:
   - id: R1
@@ -186,7 +241,9 @@ rules:
       - Remove affected leaves.
       - Keep foliage dry by watering at the soil base and improving airflow around plants.
       - After harvest, remove plant debris and avoid planting tomatoes in the same spot for at least two years.
-    sources: [umass_leaf_blights]
+    sources: [umass_leaf_blights, umn_leaf_spots]
+    confidence_score: 58
+    confidence_basis: Ringed lower-leaf lesions are suggestive, but several tomato leaf-spot diseases overlap.
   - id: R2
     diagnosis: Possible Septoria leaf spot
     conditions: [lower_many_gray_spots]
@@ -194,7 +251,9 @@ rules:
       - Remove affected leaves.
       - Keep leaves dry and improve airflow around the plant.
       - Most tomato varieties are susceptible, so variety choice alone may not prevent this disease.
-    sources: [umass_leaf_blights]
+    sources: [umass_leaf_blights, umn_leaf_spots]
+    confidence_score: 58
+    confidence_basis: Numerous gray-centered spots are suggestive, but early leaf-spot symptoms can look alike.
   - id: R3
     diagnosis: Possible late blight
     conditions: [large_greasy_patches, cool_wet_weather]
@@ -203,53 +262,75 @@ rules:
       - Avoid prolonged leaf wetness and seek local extension guidance promptly because this pattern can spread quickly.
       - Fungicides may not control the disease once it is established; follow product labels if using a treatment.
     sources: [ncstate_late_blight]
+    confidence_score: 78
+    confidence_basis: Greasy lesions together with cool, wet weather are a closer pattern match, though confirmation may still be needed.
   - id: R4
     diagnosis: Possible Fusarium wilt
-    conditions: [wilting, soil_moist, stem_brown_inside]
+    conditions: [wilting, stem_brown_inside]
     recommendations:
-      - The current rule suggests removing the affected plant.
-      - Rotate the location used for future tomato plants.
-    sources: []
+      - Treat this as a possible wilt pattern; vascular browning can have more than one cause, so request local extension or diagnostic confirmation.
+      - If Fusarium wilt is confirmed, remove infected plants and rotate away from susceptible crops for several years.
+    sources: [umn_fusarium]
+    confidence_score: 72
+    confidence_basis: Wilting with internal vascular browning fits the published Fusarium pattern, but other wilts can resemble it.
   - id: R5
     diagnosis: Possible blossom-end rot
     conditions: [fruit_sunken_spot_bottom]
     recommendations:
       - Keep watering consistent.
       - Check that soil moisture stays even as fruit develops.
-    sources: []
+    sources: [umn_tomato_disorders]
+    confidence_score: 80
+    confidence_basis: A dark, sunken lesion on the blossom end is characteristic, although the cause should not be inferred from soil calcium alone.
+    confidence_modifiers:
+      - fact: water_fluctuates
+        when: true
+        adjustment: 8
+        rationale: Fluctuating soil moisture is a documented contributing factor.
   - id: R6
     diagnosis: Possible nitrogen deficiency
     conditions: [lower_yellow_no_spots]
     recommendations:
       - Confirm low nitrogen with a soil or plant tissue test before adding fertilizer.
       - If a test confirms deficiency, apply fertilizer according to the results and product label.
-    sources: [uf_ifas_nitrogen]
+    sources: [uf_ifas_nitrogen, umn_tomato_disorders]
+    confidence_score: 48
+    confidence_basis: Lower-leaf yellowing alone is nonspecific; a soil or tissue test is needed before treating it as nitrogen deficiency.
   - id: R7
     diagnosis: Possible underwatering
     conditions: [wilting, soil_dry]
     recommendations:
       - Water deeply, then check soil moisture before watering again.
-    sources: []
+    sources: [umn_tomato_watering]
+    confidence_score: 58
+    confidence_basis: Wilting with dry soil supports water stress, but wilting can have other causes.
   - id: R8
     diagnosis: Possible overwatering
     conditions: [wilting, soil_soggy]
     recommendations:
       - Water less often and allow the soil to drain.
       - Check that the container or planting area has adequate drainage.
-    sources: []
+    sources: [umn_tomato_watering]
+    confidence_score: 58
+    confidence_basis: Wilting with saturated soil supports waterlogging, but does not establish the underlying cause of decline.
   - id: R9
     diagnosis: Possible hornworm damage
-    conditions: [leaves_eaten, dark_droppings]
+    conditions: [leaves_eaten, hornworm_visible]
     recommendations:
-      - Inspect the plant and handpick visible hornworms.
-    sources: []
+      - Inspect the plant and handpick visible tomato or tobacco hornworms.
+      - If no caterpillar is visible, consider other leaf-feeding pests before treating.
+    sources: [umn_tomato_hornworms]
+    confidence_score: 76
+    confidence_basis: Chewed leaves plus a visible hornworm are more specific than leaf damage or droppings alone.
   - id: R10
-    diagnosis: Possible temperature stress
-    conditions: [flowers_drop, very_hot_or_cold]
+    diagnosis: Possible heat-related blossom drop
+    conditions: [flowers_drop, very_hot_weather]
     recommendations:
-      - Wait for temperatures to improve.
-      - Provide shade during excessive heat when practical.
-    sources: []
+      - Wait for temperatures to ease; heat-related flower loss is often temporary.
+      - Keep soil moisture consistent through hot weather.
+    sources: [umn_excessive_heat, umn_vegetable_irrigation]
+    confidence_score: 60
+    confidence_basis: Sustained heat around flowering can cause blossom loss, but flowers also drop for other reasons.
   - id: R11
     diagnosis: Possible spider mite damage
     conditions: [leaf_stippling, fine_webbing]
@@ -258,6 +339,8 @@ rules:
       - Rinse foliage with a strong stream of water to dislodge mites and reduce dust.
       - Avoid broad insecticides that can harm natural mite predators; follow product labels if using a treatment.
     sources: [colorado_spider_mites]
+    confidence_score: 74
+    confidence_basis: Stippling with fine webbing is a stronger mite pattern than either sign alone, but other organisms can cause similar signs.
   - id: R12
     diagnosis: Possible bacterial spot
     conditions: [dark_water_soaked_leaf_spots, yellow_halo_spots]
@@ -265,4 +348,15 @@ rules:
       - Keep tomato leaves dry by watering at the base, and avoid handling plants while foliage is wet.
       - Remove leaves with symptoms and clean hands and tools between plants.
       - Several tomato leaf-spot diseases look alike; contact local extension for confirmation if the cause is unclear.
-    sources: [umn_bacterial_spot]
+    sources: [umn_bacterial_spot, umn_leaf_spots]
+    confidence_score: 62
+    confidence_basis: Water-soaked spots with halos can fit bacterial spot, but tomato leaf-spot diseases overlap.
+  - id: R13
+    diagnosis: Possible sunscald
+    conditions: [sunscald_visual, strong_direct_sun]
+    recommendations:
+      - Remove fruit that is already sunscalded; damaged areas will not recover.
+      - Keep healthy foliage on the plant where practical, since leaf loss can expose fruit to intense sun.
+    sources: [umn_tomato_disorders]
+    confidence_score: 74
+    confidence_basis: A pale, papery patch on the sun-facing side of fruit is characteristic when the fruit has been exposed to direct sun.

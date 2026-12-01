@@ -246,26 +246,27 @@ with st.container(border=True, key="evidence-card"):
     st.caption("Review the media yourself and confirm any matching observations in the form.")
     render_media(image_files or (), video_file, audio_file)
 
+media_names = [image.name for image in image_files or ()]
+if video_file is not None:
+    media_names.append(video_file.name)
+
 with st.form("plant_case", clear_on_submit=False):
     with st.container(border=True, key="details-card"):
         st.markdown("### Plant details")
-        st.markdown('<p class="section-note">A little care context helps interpret the symptoms.</p>', unsafe_allow_html=True)
-        plant_column, watering_column, sunlight_column = st.columns([1.05, 1, 1])
+        st.markdown('<p class="section-note">Add a short note if it helps explain what changed.</p>', unsafe_allow_html=True)
+        plant_column, notes_column = st.columns([1, 2])
         with plant_column:
             plant_type = st.selectbox(
                 "Plant type",
                 ("Tomato", "Other / not sure"),
                 help="The current rules cover tomato plants.",
             )
-        with watering_column:
-            watering = st.text_input("Watering routine", placeholder="e.g. every 2 days")
-        with sunlight_column:
-            sunlight = st.text_input("Direct sunlight", placeholder="e.g. about 6 hours daily")
-        notes = st.text_area(
-            "Symptoms or notes",
-            placeholder="What changed, and when? Add an audio transcript or video summary here.",
-            height=90,
-        )
+        with notes_column:
+            notes = st.text_area(
+                "Symptoms or notes",
+                placeholder="What changed, and when? Add an audio transcript or video summary here.",
+                height=90,
+            )
 
     with st.container(border=True, key="symptoms-card"):
         st.markdown("### Confirm the observations")
@@ -276,6 +277,7 @@ with st.form("plant_case", clear_on_submit=False):
         facts = collect_facts(
             has_visual_media=bool(image_files or video_file),
             has_text_or_audio=bool(notes.strip() or audio_file),
+            media_names=media_names,
         )
 
     submitted = st.form_submit_button(
@@ -287,10 +289,7 @@ with st.form("plant_case", clear_on_submit=False):
 if submitted:
     st.divider()
     st.markdown("### Your assessment")
-    st.caption(
-        f"{plant_type} · Watering: {watering.strip() or 'not provided'} · "
-        f"Direct sunlight: {sunlight.strip() or 'not provided'}"
-    )
+    st.caption(plant_type)
     if notes.strip():
         with st.expander("Read the case notes"):
             st.write(notes.strip())

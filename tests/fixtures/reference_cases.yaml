@@ -1,0 +1,54 @@
+# Source-linked symptom-pattern regression fixtures. These are illustrative
+# scenarios transcribed from extension guidance, not real-world validation cases.
+- id: early-blight-pattern
+  source: https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/tomato-leaf-blights
+  facts: {lower_brown_spots_rings: true}
+  expected_rule: R1
+- id: septoria-pattern
+  source: https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/tomato-leaf-blights
+  facts: {lower_many_gray_spots: true}
+  expected_rule: R2
+- id: late-blight-pattern
+  source: https://content.ces.ncsu.edu/tomato-late-blight
+  facts: {large_greasy_patches: true, cool_wet_weather: true}
+  expected_rule: R3
+- id: fusarium-wilt-pattern
+  source: https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/fusarium-wilt
+  facts: {wilting: true, stem_brown_inside: true}
+  expected_rule: R4
+- id: blossom-end-rot-pattern
+  source: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-disorders
+  facts: {fruit_sunken_spot_bottom: true}
+  expected_rule: R5
+- id: nitrogen-deficiency-pattern
+  source: https://ask.ifas.ufl.edu/publication/EP081/pdf
+  facts: {lower_yellow_no_spots: true}
+  expected_rule: R6
+- id: underwatering-pattern
+  source: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-the-vegetable-garden
+  facts: {wilting: true, soil_dry: true}
+  expected_rule: R7
+- id: overwatering-pattern
+  source: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-the-vegetable-garden
+  facts: {wilting: true, soil_soggy: true}
+  expected_rule: R8
+- id: hornworm-pattern
+  source: https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/tomato-hornworms
+  facts: {leaves_eaten: true, hornworm_visible: true}
+  expected_rule: R9
+- id: temperature-stress-pattern
+  source: https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/irrigation-strategies-for-vegetables
+  facts: {flowers_drop: true, very_hot_weather: true}
+  expected_rule: R10
+- id: spider-mite-pattern
+  source: https://extension.colostate.edu/resource/spider-mites/
+  facts: {leaf_stippling: true, fine_webbing: true}
+  expected_rule: R11
+- id: bacterial-spot-pattern
+  source: https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper
+  facts: {dark_water_soaked_leaf_spots: true, yellow_halo_spots: true}
+  expected_rule: R12
+- id: sunscald-pattern
+  source: https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-disorders
+  facts: {sunscald_visual: true, strong_direct_sun: true}
+  expected_rule: R13

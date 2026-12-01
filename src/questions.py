@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
+import re
 
 import streamlit as st
 from PIL import Image, ImageOps
@@ -43,6 +45,7 @@ def collect_facts(
     *,
     has_visual_media: bool,
     has_text_or_audio: bool,
+    media_names: Sequence[str] = (),
 ) -> dict[str, Fact]:
     """Ask for explicit observations and normalize them for the rule engine."""
 
@@ -52,17 +55,19 @@ def collect_facts(
 
     source_options = ["Direct examination"]
     if has_visual_media:
-        source_options.append("Photo/video review")
+        safe_names = [
+            re.sub(r"[^A-Za-z0-9 ._-]", "_", Path(name).name)[:80]
+            for name in media_names[:3]
+        ]
+        names = ", ".join(safe_names)
+        if len(media_names) > 3:
+            names += f", and {len(media_names) - 3} more"
+        source_options.append(f"Uploaded photo/video review ({names or 'media added'})")
     if has_text_or_audio:
-        source_options.append("Text or user-reviewed audio")
-
-    observation_source = st.selectbox(
-        "Source for the symptom observations below",
-        source_options,
-        key="observation_source",
-    )
+        source_options.append("Written notes or user-reviewed audio")
 
     answers: dict[str, str] = {}
+    observation_sources: dict[str, str] = {}
     picture_keys = tuple(
         key for key in OBSERVATION_FACT_KEYS if "image" in KNOWLEDGE["facts"][key]
     )
@@ -77,9 +82,12 @@ def collect_facts(
                     for key in OBSERVATION_FACTS_BY_GROUP[group["id"]]
                     if key not in picture_keys
                 ]
-                if not text_keys:
-                    continue
                 st.markdown(f"**{group['label']}**")
+                observation_sources[group["id"]] = st.selectbox(
+                    f"Evidence source for {group['label'].lower()}",
+                    source_options,
+                    key=f"source_{group['id']}",
+                )
                 for fact_key in text_keys:
                     answers[fact_key] = _observation_control(fact_key)
 
@@ -113,7 +121,12 @@ def collect_facts(
     facts: dict[str, Fact] = {}
     for key, answer in answers.items():
         value = True if answer == "Yes" else False if answer == "No" else None
-        facts[key] = Fact(key=key, value=value, source=observation_source)
+        group_id = KNOWLEDGE["facts"][key]["group"]
+        facts[key] = Fact(
+            key=key,
+            value=value,
+            source=observation_sources[group_id],
+        )
 
     for item, selection in selected_environment:
         source = selection.get("source", item["source"])
