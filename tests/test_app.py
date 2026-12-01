@@ -117,6 +117,7 @@ class AppFlowTests(unittest.TestCase):
 
     def test_photo_video_and_audio_inputs_render_and_keep_source(self) -> None:
         app = self.make_app()
+        reference_image_count = len(app.get("image"))
         png = base64.b64decode(
             "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL+AAAAAElFTkSuQmCC"
         )
@@ -129,7 +130,8 @@ class AppFlowTests(unittest.TestCase):
         source_options = app.selectbox[1].options
         self.assertIn("Photo/video review", source_options)
         self.assertIn("Text or user-reviewed audio", source_options)
-        self.assertTrue(app.get("image"))
+        image_count = len(app.get("image"))
+        self.assertEqual(image_count, reference_image_count + 1)
         self.assertTrue(app.get("video"))
         self.assertTrue(app.get("audio"))
 

@@ -16,18 +16,34 @@ facts:
     label: Lower leaves have brown spots with rings
     kind: observation
     group: leaves_and_fruit
+    image: "images/brown_ring_spots.jpg"
+    image_credit: "\"Alternaria solani - leaf lesions\" by Clemson University - USDA Cooperative Extension Slide Series, Bugwood.org, CC BY 3.0 US, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Alternaria_solani_-_leaf_lesions.jpg"
+    image_license: "https://creativecommons.org/licenses/by/3.0/us/deed.en"
   lower_many_gray_spots:
     label: Lower leaves have many small spots with gray centers
     kind: observation
     group: leaves_and_fruit
+    image: "images/gray_center_spots.jpg"
+    image_credit: "\"Septoria lycopersici malagutii leaf spot on tomato leaf\" by Dr Parthasarathy Seethapathy, Tamil Nadu Agricultural University, Bugwood.org, CC BY 3.0 US, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Septoria_lycopersici_malagutii_leaf_spot_on_tomato_leaf.jpg"
+    image_license: "https://creativecommons.org/licenses/by/3.0/us/deed.en"
   large_greasy_patches:
     label: Leaves have large, greasy-looking patches
     kind: observation
     group: leaves_and_fruit
+    image: "images/greasy_patches.jpg"
+    image_credit: "\"Tomato late blight leaf sporulating lesions 1 (5816170621)\" by Scot Nelson, CC0, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_leaf_sporulating_lesions_1_(5816170621).jpg"
+    image_license: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   fruit_sunken_spot_bottom:
     label: Fruit has a dark, sunken spot on the bottom
     kind: observation
     group: leaves_and_fruit
+    image: "images/sunken_fruit_spot.jpg"
+    image_credit: "\"Blossom end rot tomato 2017 A\" by Fructibus, CC0, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Blossom_end_rot_tomato_2017_A.jpg"
+    image_license: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   lower_yellow_no_spots:
     label: Lower leaves are evenly yellow with no spots
     kind: observation
@@ -35,23 +51,39 @@ facts:
   leaves_eaten:
     label: Leaves have been eaten
     kind: observation
-    group: pests
+    group: leaves_and_fruit
   dark_droppings:
     label: Dark droppings are visible on the plant
     kind: observation
     group: pests
+    image: "images/dark_droppings.jpg"
+    image_credit: "\"Starr-170620-0340-Boerhavia repens-leaves with White Lined Sphinx moth Hyles lineata frass-Northeast Eastern Island-Midway Atoll (36058155220)\" by Forest and Kim Starr, CC BY 3.0 US, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Starr-170620-0340-Boerhavia_repens-leaves_with_White_Lined_Sphinx_moth_Hyles_lineata_frass-Northeast_Eastern_Island-Midway_Atoll_(36058155220).jpg"
+    image_license: "https://creativecommons.org/licenses/by/3.0/us/deed.en"
   leaf_stippling:
     label: Leaves show fine pale speckles (stippling)
     kind: observation
     group: pests
+    image: "images/leaf_stippling.jpg"
+    image_credit: "\"Solanum lycopersicum leaves with spider mite or thrips damage in Dnipro by baby-bear.org\" by Natalka Ukraine (baby-bear.org), CC BY 4.0, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_leaves_with_spider_mite_or_thrips_damage_in_Dnipro_by_baby-bear.org.jpg"
+    image_license: "https://creativecommons.org/licenses/by/4.0"
   fine_webbing:
     label: Fine webbing appears on leaves or stems
     kind: observation
     group: pests
+    image: "images/fine_webbing.jpg"
+    image_credit: "\"Solanum lycopersicum - spider mite -Clemson University - USDA\" by Clemson University - USDA Cooperative Extension Slide Series, Bugwood.org, CC BY 3.0 US, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_-_spider_mite_-Clemson_University_-_USDA.jpg"
+    image_license: "https://creativecommons.org/licenses/by/3.0/us/deed.en"
   dark_water_soaked_leaf_spots:
     label: Leaves have small dark spots that looked water-soaked at first
     kind: observation
     group: leaves_and_fruit
+    image: "images/water_soaked_spots.jpg"
+    image_credit: "\"Collmer leaf speck3\" by Alan Collmer, Cornell University, CC0, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Collmer_leaf_speck3.jpg"
+    image_license: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   yellow_halo_spots:
     label: The leaf spots have yellow halos
     kind: observation
@@ -60,10 +92,18 @@ facts:
     label: The plant is wilting
     kind: observation
     group: whole_plant_weather
+    image: "images/wilting_plant.jpg"
+    image_credit: "\"Tomato Bacterial wilt (Pathogen Ralstonia solanacearum) (12091835495)\" by Scot Nelson, CC0, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Tomato_Bacterial_wilt_(Pathogen_Ralstonia_solanacearum)_(12091835495).jpg"
+    image_license: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   stem_brown_inside:
     label: The stem is brown inside
     kind: observation
     group: whole_plant_weather
+    image: "images/brown_stem_inside.jpg"
+    image_credit: "\"Ralstonia solanacearum symptoms\" by Clemson University - USDA Cooperative Extension Slide Series, Bugwood.org, Public domain, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Ralstonia_solanacearum_symptoms.jpg"
+    image_license: "https://commons.wikimedia.org/wiki/File:Ralstonia_solanacearum_symptoms.jpg"
   flowers_drop:
     label: Flowers are dropping
     kind: observation
