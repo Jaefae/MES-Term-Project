@@ -1,0 +1,268 @@
+version: 1
+
+observation_groups:
+  - id: leaves_and_fruit
+    label: Leaves, fruit, and leaf spots
+    column: 0
+  - id: pests
+    label: Pests
+    column: 1
+  - id: whole_plant_weather
+    label: Whole plant and weather
+    column: 1
+
+facts:
+  lower_brown_spots_rings:
+    label: Lower leaves have brown spots with rings
+    kind: observation
+    group: leaves_and_fruit
+    image: "images/brown_ring_spots.jpg"
+    image_credit: "\"Alternaria solani - leaf lesions\" by Clemson University - USDA Cooperative Extension Slide Series, Bugwood.org, CC BY 3.0 US, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Alternaria_solani_-_leaf_lesions.jpg"
+    image_license: "https://creativecommons.org/licenses/by/3.0/us/deed.en"
+  lower_many_gray_spots:
+    label: Lower leaves have many small spots with gray centers
+    kind: observation
+    group: leaves_and_fruit
+    image: "images/gray_center_spots.jpg"
+    image_credit: "\"Septoria lycopersici malagutii leaf spot on tomato leaf\" by Dr Parthasarathy Seethapathy, Tamil Nadu Agricultural University, Bugwood.org, CC BY 3.0 US, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Septoria_lycopersici_malagutii_leaf_spot_on_tomato_leaf.jpg"
+    image_license: "https://creativecommons.org/licenses/by/3.0/us/deed.en"
+  large_greasy_patches:
+    label: Leaves have large, greasy-looking patches
+    kind: observation
+    group: leaves_and_fruit
+    image: "images/greasy_patches.jpg"
+    image_credit: "\"Tomato late blight leaf sporulating lesions 1 (5816170621)\" by Scot Nelson, CC0, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_leaf_sporulating_lesions_1_(5816170621).jpg"
+    image_license: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  fruit_sunken_spot_bottom:
+    label: Fruit has a dark, sunken spot on the bottom
+    kind: observation
+    group: leaves_and_fruit
+    image: "images/sunken_fruit_spot.jpg"
+    image_credit: "\"Blossom end rot tomato 2017 A\" by Fructibus, CC0, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Blossom_end_rot_tomato_2017_A.jpg"
+    image_license: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  lower_yellow_no_spots:
+    label: Lower leaves are evenly yellow with no spots
+    kind: observation
+    group: leaves_and_fruit
+  leaves_eaten:
+    label: Leaves have been eaten
+    kind: observation
+    group: leaves_and_fruit
+  dark_droppings:
+    label: Dark droppings are visible on the plant
+    kind: observation
+    group: pests
+    image: "images/dark_droppings.jpg"
+    image_credit: "\"Starr-170620-0340-Boerhavia repens-leaves with White Lined Sphinx moth Hyles lineata frass-Northeast Eastern Island-Midway Atoll (36058155220)\" by Forest and Kim Starr, CC BY 3.0 US, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Starr-170620-0340-Boerhavia_repens-leaves_with_White_Lined_Sphinx_moth_Hyles_lineata_frass-Northeast_Eastern_Island-Midway_Atoll_(36058155220).jpg"
+    image_license: "https://creativecommons.org/licenses/by/3.0/us/deed.en"
+  leaf_stippling:
+    label: Leaves show fine pale speckles (stippling)
+    kind: observation
+    group: pests
+    image: "images/leaf_stippling.jpg"
+    image_credit: "\"Solanum lycopersicum leaves with spider mite or thrips damage in Dnipro by baby-bear.org\" by Natalka Ukraine (baby-bear.org), CC BY 4.0, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_leaves_with_spider_mite_or_thrips_damage_in_Dnipro_by_baby-bear.org.jpg"
+    image_license: "https://creativecommons.org/licenses/by/4.0"
+  fine_webbing:
+    label: Fine webbing appears on leaves or stems
+    kind: observation
+    group: pests
+    image: "images/fine_webbing.jpg"
+    image_credit: "\"Solanum lycopersicum - spider mite -Clemson University - USDA\" by Clemson University - USDA Cooperative Extension Slide Series, Bugwood.org, CC BY 3.0 US, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_-_spider_mite_-Clemson_University_-_USDA.jpg"
+    image_license: "https://creativecommons.org/licenses/by/3.0/us/deed.en"
+  dark_water_soaked_leaf_spots:
+    label: Leaves have small dark spots that looked water-soaked at first
+    kind: observation
+    group: leaves_and_fruit
+    image: "images/water_soaked_spots.jpg"
+    image_credit: "\"Collmer leaf speck3\" by Alan Collmer, Cornell University, CC0, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Collmer_leaf_speck3.jpg"
+    image_license: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  yellow_halo_spots:
+    label: The leaf spots have yellow halos
+    kind: observation
+    group: leaves_and_fruit
+  wilting:
+    label: The plant is wilting
+    kind: observation
+    group: whole_plant_weather
+    image: "images/wilting_plant.jpg"
+    image_credit: "\"Tomato Bacterial wilt (Pathogen Ralstonia solanacearum) (12091835495)\" by Scot Nelson, CC0, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Tomato_Bacterial_wilt_(Pathogen_Ralstonia_solanacearum)_(12091835495).jpg"
+    image_license: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  stem_brown_inside:
+    label: The stem is brown inside
+    kind: observation
+    group: whole_plant_weather
+    image: "images/brown_stem_inside.jpg"
+    image_credit: "\"Ralstonia solanacearum symptoms\" by Clemson University - USDA Cooperative Extension Slide Series, Bugwood.org, Public domain, via Wikimedia Commons (resized)"
+    image_source: "https://commons.wikimedia.org/wiki/File:Ralstonia_solanacearum_symptoms.jpg"
+    image_license: "https://commons.wikimedia.org/wiki/File:Ralstonia_solanacearum_symptoms.jpg"
+  flowers_drop:
+    label: Flowers are dropping
+    kind: observation
+    group: whole_plant_weather
+  very_hot_or_cold:
+    label: The plant has experienced very hot or cold temperatures
+    kind: observation
+    group: whole_plant_weather
+  soil_dry:
+    label: The soil is dry
+    kind: environment
+  soil_moist:
+    label: The soil is moist
+    kind: environment
+  soil_soggy:
+    label: The soil is soggy
+    kind: environment
+  cool_wet_weather:
+    label: The weather has been cool and wet
+    kind: environment
+
+environment_inputs:
+  - id: soil_condition
+    label: Current soil moisture
+    source: Soil moisture answer
+    options:
+      Not sure:
+        source: Not provided
+        facts: {soil_dry: null, soil_moist: null, soil_soggy: null}
+      Dry:
+        facts: {soil_dry: true, soil_moist: false, soil_soggy: false}
+      Moist:
+        facts: {soil_dry: false, soil_moist: true, soil_soggy: false}
+      Soggy:
+        facts: {soil_dry: false, soil_moist: false, soil_soggy: true}
+  - id: weather_condition
+    label: Recent weather
+    source: Recent weather answer
+    options:
+      Not sure:
+        source: Not provided
+        facts: {cool_wet_weather: null}
+      Cool and wet:
+        facts: {cool_wet_weather: true}
+      Not cool and wet:
+        facts: {cool_wet_weather: false}
+
+sources:
+  umass_leaf_blights:
+    title: Tomato, Leaf Blights
+    authors: Bess Dicklow, Andy Cavanagh, and Ruth Hazzard
+    publisher: UMass Extension Vegetable Program
+    url: https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/tomato-leaf-blights
+  ncstate_late_blight:
+    title: Tomato Late Blight Vegetable Pathology Factsheets
+    authors: Lina Quesada-Ocampo, Inga Meadows, Ella Hinchliffe, and Sara Villani
+    publisher: NC State Extension
+    url: https://content.ces.ncsu.edu/tomato-late-blight
+  uf_ifas_nitrogen:
+    title: Plant Tissue Analysis and Interpretation for Vegetable Crops in Florida (HS964)
+    authors: George Hochmuth and Edward A. Hanlon
+    publisher: UF/IFAS Extension
+    url: https://ask.ifas.ufl.edu/publication/EP081/pdf
+  colorado_spider_mites:
+    title: Spider Mites
+    authors: W.S. Cranshaw and D.C. Sclar; reviewed by John Murgel
+    publisher: Colorado State University Extension
+    url: https://extension.colostate.edu/resource/spider-mites/
+  umn_bacterial_spot:
+    title: Bacterial spot of tomato and pepper
+    authors: Marissa Schuh, Anna Johnson, Michelle Grabowski, and Angela Orshinsky
+    publisher: University of Minnesota Extension
+    url: https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper
+
+rules:
+  - id: R1
+    diagnosis: Possible early blight
+    conditions: [lower_brown_spots_rings]
+    recommendations:
+      - Remove affected leaves.
+      - Keep foliage dry by watering at the soil base and improving airflow around plants.
+      - After harvest, remove plant debris and avoid planting tomatoes in the same spot for at least two years.
+    sources: [umass_leaf_blights]
+  - id: R2
+    diagnosis: Possible Septoria leaf spot
+    conditions: [lower_many_gray_spots]
+    recommendations:
+      - Remove affected leaves.
+      - Keep leaves dry and improve airflow around the plant.
+      - Most tomato varieties are susceptible, so variety choice alone may not prevent this disease.
+    sources: [umass_leaf_blights]
+  - id: R3
+    diagnosis: Possible late blight
+    conditions: [large_greasy_patches, cool_wet_weather]
+    recommendations:
+      - Act quickly by removing infected plants and fruit, and inspect nearby plants often.
+      - Avoid prolonged leaf wetness and seek local extension guidance promptly because this pattern can spread quickly.
+      - Fungicides may not control the disease once it is established; follow product labels if using a treatment.
+    sources: [ncstate_late_blight]
+  - id: R4
+    diagnosis: Possible Fusarium wilt
+    conditions: [wilting, soil_moist, stem_brown_inside]
+    recommendations:
+      - The current rule suggests removing the affected plant.
+      - Rotate the location used for future tomato plants.
+    sources: []
+  - id: R5
+    diagnosis: Possible blossom-end rot
+    conditions: [fruit_sunken_spot_bottom]
+    recommendations:
+      - Keep watering consistent.
+      - Check that soil moisture stays even as fruit develops.
+    sources: []
+  - id: R6
+    diagnosis: Possible nitrogen deficiency
+    conditions: [lower_yellow_no_spots]
+    recommendations:
+      - Confirm low nitrogen with a soil or plant tissue test before adding fertilizer.
+      - If a test confirms deficiency, apply fertilizer according to the results and product label.
+    sources: [uf_ifas_nitrogen]
+  - id: R7
+    diagnosis: Possible underwatering
+    conditions: [wilting, soil_dry]
+    recommendations:
+      - Water deeply, then check soil moisture before watering again.
+    sources: []
+  - id: R8
+    diagnosis: Possible overwatering
+    conditions: [wilting, soil_soggy]
+    recommendations:
+      - Water less often and allow the soil to drain.
+      - Check that the container or planting area has adequate drainage.
+    sources: []
+  - id: R9
+    diagnosis: Possible hornworm damage
+    conditions: [leaves_eaten, dark_droppings]
+    recommendations:
+      - Inspect the plant and handpick visible hornworms.
+    sources: []
+  - id: R10
+    diagnosis: Possible temperature stress
+    conditions: [flowers_drop, very_hot_or_cold]
+    recommendations:
+      - Wait for temperatures to improve.
+      - Provide shade during excessive heat when practical.
+    sources: []
+  - id: R11
+    diagnosis: Possible spider mite damage
+    conditions: [leaf_stippling, fine_webbing]
+    recommendations:
+      - Check leaf undersides for mites; webbing can also come from spiders, so confirm what you see before treating.
+      - Rinse foliage with a strong stream of water to dislodge mites and reduce dust.
+      - Avoid broad insecticides that can harm natural mite predators; follow product labels if using a treatment.
+    sources: [colorado_spider_mites]
+  - id: R12
+    diagnosis: Possible bacterial spot
+    conditions: [dark_water_soaked_leaf_spots, yellow_halo_spots]
+    recommendations:
+      - Keep tomato leaves dry by watering at the base, and avoid handling plants while foliage is wet.
+      - Remove leaves with symptoms and clean hands and tools between plants.
+      - Several tomato leaf-spot diseases look alike; contact local extension for confirmation if the cause is unclear.
+    sources: [umn_bacterial_spot]
