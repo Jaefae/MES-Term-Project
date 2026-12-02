@@ -208,6 +208,8 @@ def show_image_suggestions(image_files):
     with st.container(border=True):
 
         st.markdown("#### Photo analysis")
+        # disclaimer
+        st.caption("For best results, upload a clear, close-up photo of an individual leaf in good lighting with minimal background distractions.")
 
         if not suggestions:
             st.write(
