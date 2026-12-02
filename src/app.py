@@ -1,8 +1,10 @@
 """Streamlit entry point for the tomato plant expert-system prototype."""
 
 from __future__ import annotations
+from image_analysis import show_image_suggestions
 
 import streamlit as st
+
 
 from engine import RULES, infer
 from presenter import render_inference, render_media
@@ -231,6 +233,8 @@ with st.container(border=True, key="evidence-card"):
             key="plant_images",
             help="Clear views of the whole plant and affected leaves, stems, or fruit are useful.",
         )
+        #disclaimer
+        st.caption("For best photo analysis results, upload a clear, close-up photo of a leaf with good lighting and minimal background distractions.")
     with video_column:
         video_file = st.file_uploader(
             "Short video",
@@ -245,6 +249,13 @@ with st.container(border=True, key="evidence-card"):
         )
     st.caption("Review the media yourself and confirm any matching observations in the form.")
     render_media(image_files or (), video_file, audio_file)
+    show_image_suggestions(image_files or [])
+    notes = st.text_area(
+        "Symptoms or notes",
+        placeholder="What changed, and when? Add an audio transcript or video summary here.",
+        height=90,
+    )
+
 
 with st.form("plant_case", clear_on_submit=False):
     with st.container(border=True, key="details-card"):
@@ -261,11 +272,6 @@ with st.form("plant_case", clear_on_submit=False):
             watering = st.text_input("Watering routine", placeholder="e.g. every 2 days")
         with sunlight_column:
             sunlight = st.text_input("Direct sunlight", placeholder="e.g. about 6 hours daily")
-        notes = st.text_area(
-            "Symptoms or notes",
-            placeholder="What changed, and when? Add an audio transcript or video summary here.",
-            height=90,
-        )
 
     with st.container(border=True, key="symptoms-card"):
         st.markdown("### Confirm the observations")
