@@ -1,8 +1,10 @@
 """Streamlit entry point for the tomato plant expert-system prototype."""
 
 from __future__ import annotations
+from image_analysis import show_image_suggestions
 
 import streamlit as st
+
 
 from engine import RULES, infer
 from presenter import render_inference, render_media
@@ -245,6 +247,8 @@ with st.container(border=True, key="evidence-card"):
         )
     st.caption("Review the media yourself and confirm any matching observations in the form.")
     render_media(image_files or (), video_file, audio_file)
+    show_image_suggestions(image_files or [])
+
 
 with st.form("plant_case", clear_on_submit=False):
     with st.container(border=True, key="details-card"):
