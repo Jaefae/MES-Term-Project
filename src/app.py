@@ -233,6 +233,8 @@ with st.container(border=True, key="evidence-card"):
             key="plant_images",
             help="Clear views of the whole plant and affected leaves, stems, or fruit are useful.",
         )
+        #disclaimer
+        st.caption("For best photo analysis results, upload a clear, close-up photo of a leaf with good lighting and minimal background distractions.")
     with video_column:
         video_file = st.file_uploader(
             "Short video",
