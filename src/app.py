@@ -250,6 +250,11 @@ with st.container(border=True, key="evidence-card"):
     st.caption("Review the media yourself and confirm any matching observations in the form.")
     render_media(image_files or (), video_file, audio_file)
     show_image_suggestions(image_files or [])
+    notes = st.text_area(
+        "Symptoms or notes",
+        placeholder="What changed, and when? Add an audio transcript or video summary here.",
+        height=90,
+    )
 
 
 with st.form("plant_case", clear_on_submit=False):
@@ -267,11 +272,6 @@ with st.form("plant_case", clear_on_submit=False):
             watering = st.text_input("Watering routine", placeholder="e.g. every 2 days")
         with sunlight_column:
             sunlight = st.text_input("Direct sunlight", placeholder="e.g. about 6 hours daily")
-        notes = st.text_area(
-            "Symptoms or notes",
-            placeholder="What changed, and when? Add an audio transcript or video summary here.",
-            height=90,
-        )
 
     with st.container(border=True, key="symptoms-card"):
         st.markdown("### Confirm the observations")
